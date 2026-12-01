@@ -4,6 +4,19 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-01 — security.txt back, and the daily check watches more
+
+### Fixed
+- **`/.well-known/security.txt` is published again.** It had returned 404
+  since the 2026-11-11 upgrade of `upload-pages-artifact`, which stopped
+  including dot-folders by default.
+- **HTTPS is enforced again** (a GitHub Pages setting, turned back on the
+  same day; it was off).
+
+### Changed
+- The daily Domain Check now also fails if `http://` stops redirecting to
+  `https://` or if `security.txt` stops serving.
+
 ## 2026-11-20 — How a page has grown
 
 ### Added
