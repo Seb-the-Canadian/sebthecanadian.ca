@@ -1,6 +1,7 @@
 name: Domain Check
 
-# Daily canary: fail loudly if the live site stops answering.
+# Daily canary: fail loudly if the live site stops answering, stops forcing
+# HTTPS, or loses its security.txt.
 # In July 2026 the apex DNS records silently vanished from the
 # Cloudflare zone and the site was unreachable for weeks before anyone
 # noticed. A failing run here emails the repo owner within a day.
@@ -25,3 +26,14 @@ jobs:
       - name: Feed serves
         run: |
           curl -sSf --max-time 30 -o /dev/null -w "feed: HTTP %{http_code}\n" https://sebthecanadian.ca/feed.xml
+      - name: HTTP redirects to HTTPS
+        if: ${{ !cancelled() }}
+        run: |
+          # Fails if "Enforce HTTPS" is off in Settings -> Pages.
+          out=$(curl -sS --max-time 30 -o /dev/null -w "%{http_code} %{redirect_url}" http://sebthecanadian.ca/)
+          echo "http: $out"
+          [[ "$out" == "301 https://sebthecanadian.ca/" ]]
+      - name: security.txt serves
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sSf --max-time 30 -o /dev/null -w "security.txt: HTTP %{http_code}\n" https://sebthecanadian.ca/.well-known/security.txt
