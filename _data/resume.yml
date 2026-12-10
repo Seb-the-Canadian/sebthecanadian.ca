@@ -35,27 +35,27 @@ experience:
     start: "2026"
     end: ""
     description: |
-      I own the enterprise taxonomies, classification schemes, business glossary, and metadata standards that underpin Meridian's governance posture. Most of the real work happens alongside data owners and stewards, converging on shared definitions — the slow, unglamorous labour of turning tacit agreement into explicit, reusable structure.
+      I lead the organization's first critical data element initiative: a repeatable path from finding the data that matters most to recognizing it formally, with the metadata and data standards that go with it. Most of the real work happens alongside data owners and stewards, converging on shared definitions: the slow, unglamorous labour of turning tacit agreement into explicit, reusable structure.
 
-      I also contribute to data architecture decisions and to the broader knowledge frameworks that connect data assets back to the policies, contexts, and decisions they're meant to serve.
+      I also turn engineering documentation into business glossary terms, so the logic inside data pipelines becomes definitions and rules that people outside the data team can read, check, and rely on.
 
   - title: "Data Culture & Communications Analyst"
     organization: "Meridian Credit Union"
     start: "2025"
     end: "2026"
     description: |
-      I designed and maintained an enterprise-wide knowledge environment — a self-serve hub for data literacy, governance content, and program communication reaching 2,000+ employees — and built the information architecture underneath it: navigation, classification, a taxonomy for learning content, and an editorial cadence that treated literacy less as a campaign and more as infrastructure.
+      I designed self-serve learning journeys in data, AI, and AI ethics for an organization of 2,000+ employees, each with a confidence check, and a guided AI literacy tour with matched before-and-after measurement, aligned to ISO/IEC 42001 and the OECD-EC AI Literacy Framework. I treated literacy less as a campaign and more as infrastructure.
 
-      On top of that sat a set of self-serve learning journeys and capability roadmaps aimed at the adoption of enterprise data and productivity platforms, with assessment frameworks that tried to measure technical fluency alongside cultural readiness. A lot of the job was partnering with HR, L&D, and business leaders to align culture-level programming with governance objectives, and arguing — consistently — that governance communication is itself a governance intervention.
+      A lot of the job was partnering with HR, L&D, and business leaders to align culture-level programming with governance objectives, keeping roles and responsibilities clear across the data and AI strategy, and arguing, consistently, that governance communication is itself a governance intervention.
 
   - title: "Senior Learning Partner"
     organization: "Meridian Credit Union"
     start: "2022"
     end: "2025"
     description: |
-      I co-authored a human-centred-design-led advisory transformation rolled out across Retail and Wealth operations (~1,000 employees), aimed at reshaping how frontline staff hold conversations with members. Alongside it, I designed and launched the organization's first low-code governance program — a scaffold for citizen-built applications that grew participation from 50 to 150 while establishing decision rights, review patterns, and accountability boundaries for non-technical builders.
+      I co-authored a human-centred-design-led advisory transformation rolled out across retail and wealth operations (~1,000 employees), aimed at reshaping how frontline staff hold advisory conversations. Alongside it, I designed and led the launch of the organization's first low-code governance program, for staff building their own tools.
 
-      I also delivered enterprise AI tooling training to ~250 employees, translating the mechanics of generative assistants into a practice people could reason about rather than simply invoke, and designed and delivered a sustainability transformation program for the Wealth line of business (~150 staff) that connected ESG principles to day-to-day advisory practice.
+      I also authored and delivered enterprise AI tooling training to ~250 employees, translating the mechanics of generative assistants into a practice people could reason about rather than simply invoke, and designed and delivered a sustainability transformation program for the wealth line of business (~150 staff) that connected ESG principles to day-to-day advisory practice.
 
   - title: "Founding Contributor"
     organization: "Cognitive Architecture"
@@ -63,7 +63,7 @@ experience:
     start: "2025"
     end: ""
     description: |
-      An independent writing and research initiative — a grassroots think-tank and digital-garden publication on human-machine partnership, digital sovereignty, and governance-by-design. I publish essays and long-form pieces on reclaiming agency in relationships with data and digital tools, written for a civic readership rather than a corporate one, drawing on Ivan Illich's design ethics and a broader tradition of convivial tools.
+      An independent writing and research initiative — a grassroots think-tank and digital-garden publication on human-machine partnership, digital sovereignty, and governance as design. I publish essays and long-form pieces on reclaiming agency in relationships with data and digital tools, written for a civic readership rather than a corporate one, drawing on Ivan Illich's design ethics and a broader tradition of convivial tools.
 
       I also develop and release open frameworks for responsible AI use at the individual and small-organization scale — decision rights, definitions, prompt patterns, guardrails — with a bias toward transparency, portability, and human sovereignty over efficiency-first automation. The publication itself is architected as a working artefact: its taxonomy, cross-linking, editorial cadence, and Garden → Greenhouse → Grove publication model are part of the argument the site is making.
 
@@ -92,14 +92,17 @@ skills:
       - "Information Architecture"
       - "Taxonomy Design"
       - "Metadata Standards"
+      - "Business Glossaries"
+      - "Critical Data Elements"
       - "Data Stewardship"
+      - "Data and AI Literacy"
       - "Change Management"
-      - "Digital Adoption"
       - "Learning Design"
       - "Human-Centred Design"
 
   - category: "Tools"
     items:
+      - "Microsoft Purview"
       - "Microsoft Fabric"
       - "Microsoft Copilot"
       - "SharePoint"
@@ -109,15 +112,17 @@ skills:
 
   - category: "Methods"
     items:
+      - "Decision-rights Design"
+      - "Controlled Vocabularies"
       - "Qualitative Coding"
-      - "Literacy Assessment"
+      - "Pre/post Measurement"
       - "Capability Roadmapping"
       - "Self-serve Learning Design"
       - "Long-form Writing"
-      - "Governance-by-Design"
+      - "Design-led Governance"
 
 credentials: |
-  My credentials cluster around data literacy and analytics (Data Literacy Professional, Data Analyst Associate), Microsoft Fabric (Introduction to Microsoft Fabric), AI Fundamentals, and Digital Transformation — most earned through DataCamp and the University of Waterloo.
+  My credentials cluster around data literacy and analytics (Data Literacy Professional and Data Analyst Associate, through DataCamp), digital transformation (a certificate from the University of Waterloo, with a capstone on data governance readiness), records and information management (University of Toronto), and Microsoft Fabric.
 
 education:
   - credential: "Master of Arts, Sociology"
