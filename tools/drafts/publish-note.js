@@ -31,9 +31,16 @@ function slugify(title) {
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60)
-    .replace(/-+$/g, "");
+    .replace(/^-+|-+$/g, "");
+}
+
+// Keep addresses to 60 characters, cut at a whole word: a cut mid-word gave
+// addresses like ".../a-private-trainin/". Addresses already published keep
+// their old form; this only shapes new notes.
+function shortSlug(slug) {
+  if (slug.length <= 60) return slug;
+  const cut = slug.slice(0, 61).lastIndexOf("-");
+  return cut > 0 ? slug.slice(0, cut) : slug.slice(0, 60);
 }
 
 function excerptOf(body) {
@@ -146,7 +153,7 @@ function main() {
   const MAP = "/publish-note-map.json";
   const map = fm.readJSON(MAP) || {};
   const known = map[draft.uuid] && map[draft.uuid].branch === BRANCH ? map[draft.uuid] : null;
-  const path = known ? known.path : `${FOLDER}/${slugify(title)}.md`;
+  const path = known ? known.path : `${FOLDER}/${shortSlug(slugify(title))}.md`;
   const slug = path.split("/").pop().replace(/\.md$/, "");
   const url = `${SITE}/writing/${slug}/`;
 
