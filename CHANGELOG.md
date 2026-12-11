@@ -4,6 +4,26 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-11 — Cloudflare hosting, side by side with GitHub Pages
+
+### Added
+- **A Cloudflare Workers copy of the site.** `wrangler.jsonc` serves the
+  built `_site/` as static files, with the site's own 404 page for missing
+  addresses and the same trailing-slash behaviour as GitHub Pages.
+  `build-deploy.yml` deploys it after each build, once the secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist. It runs beside
+  GitHub Pages: a Cloudflare failure never stops the Pages deploy, and the
+  domain keeps pointing at GitHub Pages until it is moved.
+- **Response headers** in `src/_headers` for the Cloudflare copy: HSTS for
+  a year (no preload), a policy header that refuses framing (the one thing
+  the meta-tag policy can't do), nosniff, a referrer policy, a permissions
+  policy, a day's caching for stylesheets, scripts and images, a month for
+  fonts, and noindex on the workers.dev addresses.
+- **A preview link on every pull request.** `pr-check.yml` uploads the
+  branch's build as a Cloudflare preview, posts the link on the pull
+  request, updates it on each push, and deletes the preview on close.
+  Forks and Dependabot pull requests get the checks without a preview.
+
 ## 2026-12-11 — Small fixes from the December review
 
 ### Changed

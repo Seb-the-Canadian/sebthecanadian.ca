@@ -18,7 +18,7 @@ Personal site for Seb Lathangue — civic technology, knowledge architecture, an
 | Content | Markdown + YAML front matter |
 | Fonts | Atkinson Hyperlegible (body & UI text), Fraunces (variable serif, display titles), IBM Plex Mono (code + data/terminal devices) — all self-hosted WOFF2 |
 | JS | Progressive enhancement only — zero JS in critical path |
-| Deployment | GitHub Actions → GitHub Pages |
+| Deployment | GitHub Actions → GitHub Pages, with a Cloudflare Workers copy beside it while the move is checked (`wrangler.jsonc`) |
 | DNS | Cloudflare (DNS-only records) |
 
 ## Case studies
@@ -81,11 +81,13 @@ sebthecanadian.ca/
 │   └── csp-check.js           # Checks the policy's script hashes against the built pages
 ├── tools/drafts/              # Drafts action scripts (canonical copies; paste into Drafts)
 ├── eleventy.config.js         # Eleventy config (ESM)
+├── wrangler.jsonc             # What Cloudflare serves (_site/) and how; headers in src/_headers
 ├── package.json
 ├── .github/
 │   ├── dependabot.yml         # Monthly update PRs for npm packages and Actions
 │   └── workflows/
-│       ├── build-deploy.yml   # Eleventy build → GitHub Pages
+│       ├── build-deploy.yml   # Eleventy build → GitHub Pages (and Cloudflare, once its secrets exist)
+│       ├── pr-check.yml       # Tests + build on every PR, plus a Cloudflare preview link
 │       └── webmention.yml     # Telegraph webmention sender, after each push or manual deploy
 ├── DESIGN_BRIEF.md            # Approved design spec
 ├── BACKLOG.md                 # Feature roadmap
@@ -204,7 +206,15 @@ Runtime floor: **Node 22+**, `npm install`, then `npm run build`. No other servi
 
 ## Ops Notes
 
-- **Hosting:** GitHub Pages (free)
+- **Hosting:** GitHub Pages (free). A Cloudflare Workers copy is deployed
+  beside it from the same build once the repo has the secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; it answers at
+  `sebthecanadian-ca.sebastian-lathangue.workers.dev` until the domain is
+  moved. The DNS records in the table above stay the rollback.
+- **Pull request previews:** with the same secrets, `pr-check.yml` uploads
+  each pull request's build as a Cloudflare preview named `pr-<number>`,
+  posts the link on the pull request, and deletes it when the pull request
+  closes. Preview links are public, and kept out of search results.
 - **DNS:** Cloudflare (records kept DNS-only)
 - **HTTPS:** Enforced via GitHub Pages
 - **Garden:** https://cognitivearchitecture.ca/
