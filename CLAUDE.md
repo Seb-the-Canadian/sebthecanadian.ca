@@ -1,11 +1,11 @@
 # Working on sebthecanadian.ca
 
 Seb Lathangue's personal site: Eleventy 3, Nunjucks templates, vanilla CSS,
-Markdown content. GitHub Pages builds and deploys `main`
-(`.github/workflows/build-deploy.yml`), so anything that reaches `main` is
-live within minutes. The same build is also deployed to Cloudflare Workers
-(`wrangler.jsonc`, headers in `src/_headers`) once the Cloudflare secrets
-exist; the domain still points at GitHub Pages until Seb moves it.
+Markdown content. `.github/workflows/build-deploy.yml` builds `main` and
+deploys it to Cloudflare Workers (`wrangler.jsonc`, headers in
+`src/_headers`), which serves sebthecanadian.ca since 2026-12-11, so
+anything that reaches `main` is live within minutes. GitHub Pages still
+gets the same build as the fallback; the README has the move back.
 
 ## Working rules
 
