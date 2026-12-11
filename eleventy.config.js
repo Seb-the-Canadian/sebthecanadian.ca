@@ -20,6 +20,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/llms.txt");
   eleventyConfig.addPassthroughCopy("src/stranger.txt");
   eleventyConfig.addPassthroughCopy({ "src/.well-known": ".well-known" });
+  // Response headers for the Cloudflare copy of the site (see wrangler.jsonc).
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
   // Writing collection
   eleventyConfig.addCollection("writing", function (collectionApi) {

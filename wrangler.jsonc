@@ -1,0 +1,29 @@
+// Cloudflare Workers config: serves the built site (_site/) as static files.
+//
+// The site is still built by Eleventy in GitHub Actions; this file only tells
+// Cloudflare what to serve and how. No Worker code runs: every request is
+// answered from the uploaded files.
+//
+// - Production: build-deploy.yml runs `wrangler deploy` after each build,
+//   to https://sebthecanadian-ca.sebastian-lathangue.workers.dev until the
+//   domain is moved over.
+// - Previews: pr-check.yml runs `wrangler preview --name pr-<number>` on each
+//   pull request and posts the link on the pull request.
+//
+// Headers (security and caching) live in src/_headers, copied into _site/.
+{
+  "name": "sebthecanadian-ca",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./_site",
+    // A missing address gets the site's own 404 page, with a 404 status.
+    "not_found_handling": "404-page",
+    // /about serves about/index.html and adds the trailing slash, as
+    // GitHub Pages does, so no existing link changes.
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  // Previews share nothing with production: this site has no data stores,
+  // so the block stays empty.
+  "previews": {}
+}

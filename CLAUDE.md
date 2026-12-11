@@ -3,7 +3,9 @@
 Seb Lathangue's personal site: Eleventy 3, Nunjucks templates, vanilla CSS,
 Markdown content. GitHub Pages builds and deploys `main`
 (`.github/workflows/build-deploy.yml`), so anything that reaches `main` is
-live within minutes.
+live within minutes. The same build is also deployed to Cloudflare Workers
+(`wrangler.jsonc`, headers in `src/_headers`) once the Cloudflare secrets
+exist; the domain still points at GitHub Pages until Seb moves it.
 
 ## Working rules
 
@@ -55,6 +57,9 @@ Only `src/` is built; nothing outside it appears on the site.
   (`scripts/csp-check.js`).
 - `npx @11ty/eleventy` rebuilds `_site/` alone, skipping the fetches and the
   checks; use it for quick previews.
+- Once the Cloudflare secrets exist, every pull request gets a comment with
+  a preview link (`pr-check.yml`). Send Seb that link for review; until it
+  exists, serve `_site` yourself.
 - Serve `_site` and look at desktop and phone (390px), light and dark, and
   with JavaScript off. `docs/brand.md` → "Before shipping a visual change"
   has the full list.
