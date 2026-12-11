@@ -8,8 +8,20 @@ eleventyExcludeFromCollections: true
   {%- if not page.data.noindex %}
   <url>
     <loc>{{ site.url }}{{ page.url | url }}</loc>
-    {%- if page.data.date %}
-    <lastmod>{{ page.date | isoDateShort }}</lastmod>
+    {#- Posts give their own date (updated, else published). Pages written in
+        a single file (Markdown pages and the case studies) give the date git
+        last changed that file. Index pages built from collections or _data
+        (home, Writing, Projects, Résumé) give none, since their file's date
+        would understate when they last changed. -#}
+    {%- set lastmod = false %}
+    {%- if page.data.updated %}{% set lastmod = page.data.updated | isoDateShort %}
+    {%- elif page.data.date %}{% set lastmod = page.date | isoDateShort %}
+    {%- elif page.inputPath.endsWith(".md") or page.inputPath.indexOf("/projects/") != -1 %}
+      {%- set gitDate = page.inputPath | gitLastModified %}
+      {%- if gitDate %}{% set lastmod = gitDate | isoDateShort %}{% endif %}
+    {%- endif %}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod }}</lastmod>
     {%- endif %}
   </url>
   {%- endif %}
