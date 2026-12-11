@@ -43,6 +43,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # v4 and later leave out dot-folders by default, which dropped
+          # /.well-known/security.txt from the live site.
+          include-hidden-files: true
 
   deploy:
     environment:

@@ -151,9 +151,12 @@ The site is designed to run itself. What that means in practice:
   **2027-07-01** — bump it annually.
 - **Domain canary.** `domain-check.yml` curls the apex, www, and the feed
   daily (10:43 UTC) and fails the run — which emails the repo owner — if
-  any stop answering. A red run here almost always means DNS, not the
-  repo (deploys that fail keep the last good site up; only DNS or Pages
-  config can take the URL down entirely).
+  any stop answering. It also fails if `http://` stops redirecting to
+  `https://` (check **Settings → Pages → Enforce HTTPS**) or if
+  `security.txt` stops serving (check `include-hidden-files` in
+  `build-deploy.yml`). A site that stops answering is almost always DNS,
+  not the repo (deploys that fail keep the last good site up; only DNS or
+  Pages config can take the URL down entirely).
 - **DNS (Cloudflare) — the records that must exist.** The July 2026
   outage was exactly this: the apex records vanished from the zone while
   everything repo-side stayed green. To serve GitHub Pages on the custom
