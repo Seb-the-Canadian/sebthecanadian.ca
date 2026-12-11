@@ -44,7 +44,7 @@ Before any of this had a name, I was hand-coding interview transcripts for a gra
 
 I didn't set out to work in data governance. I set out to work with information — in libraries, then research, then a lecture hall of 300 sociology undergrads, then learning design. The governance piece came later, when I got deep enough into enterprise data work to realize the core problem usually isn't technical. It's that nobody can agree on what anything means, or who's accountable for it.
 
-Each stop turned out to be the same problem in different clothing. At Phreesia I was the translation layer between engineering and hospital IT departments — 100+ tickets closed a week, and a refusal to close the ones I'd only understood on the surface. At Meridian I've moved from learning design into data literacy and now data governance, in an organization of 2,000-plus people. Different rooms, same instinct: find where the confusion actually lives, and fix that.
+Each stop turned out to be the same problem in different clothing. At Phreesia I was the translation layer between engineering and hospital IT departments — 100+ tickets closed a week, and a refusal to close the ones I'd only understood on the surface. At Meridian I've moved from learning design into data literacy and now data governance. Different rooms, same instinct: find where the confusion actually lives, and fix that.
 
 A few things I've come to believe about the work: symptoms lie, so diagnose at the level of the system. Communication isn't separate from governance; how you explain a rule is part of the rule. <span class="pull-line">That's the problem I find interesting &mdash; and the one I've built a career solving.</span>
 

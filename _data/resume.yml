@@ -35,27 +35,21 @@ experience:
     start: "2026"
     end: ""
     description: |
-      I lead the organization's first critical data element initiative: a repeatable path from finding the data that matters most to recognizing it formally, with the metadata and data standards that go with it. Most of the real work happens alongside data owners and stewards, converging on shared definitions: the slow, unglamorous labour of turning tacit agreement into explicit, reusable structure.
-
-      I also turn engineering documentation into business glossary terms, so the logic inside data pipelines becomes definitions and rules that people outside the data team can read, check, and rely on.
+      I work across data governance and information architecture: taxonomies, classification, business glossaries, metadata, and data standards. Most of the real work happens alongside data owners and stewards, converging on shared definitions: the slow, unglamorous labour of turning tacit agreement into explicit, reusable structure, written so that people outside the data team can read it and rely on it.
 
   - title: "Data Culture & Communications Analyst"
     organization: "Meridian Credit Union"
     start: "2025"
     end: "2026"
     description: |
-      I designed self-serve learning journeys in data, AI, and AI ethics for an organization of 2,000+ employees, each with a confidence check, and a guided AI literacy tour with matched before-and-after measurement, aligned to ISO/IEC 42001 and the OECD-EC AI Literacy Framework. I treated literacy less as a campaign and more as infrastructure.
-
-      A lot of the job was partnering with HR, L&D, and business leaders to align culture-level programming with governance objectives, keeping roles and responsibilities clear across the data and AI strategy, and arguing, consistently, that governance communication is itself a governance intervention.
+      I worked on data and AI literacy and governance communication, treating literacy less as a campaign and more as infrastructure. A lot of the job was working with people across the organization to connect learning with governance, and arguing, consistently, that governance communication is itself a governance intervention.
 
   - title: "Senior Learning Partner"
     organization: "Meridian Credit Union"
     start: "2022"
     end: "2025"
     description: |
-      I co-authored a human-centred-design-led advisory transformation rolled out across retail and wealth operations (~1,000 employees), aimed at reshaping how frontline staff hold advisory conversations. Alongside it, I designed and led the launch of the organization's first low-code governance program, for staff building their own tools.
-
-      I also authored and delivered enterprise AI tooling training to ~250 employees, translating the mechanics of generative assistants into a practice people could reason about rather than simply invoke, and designed and delivered a sustainability transformation program for the wealth line of business (~150 staff) that connected ESG principles to day-to-day advisory practice.
+      I designed and delivered learning programs for change and adoption: human-centred design in frontline practice, sustainability, and new tools, including generative AI assistants and low-code platforms. The through-line was translating how a tool or practice works into something people could reason about rather than simply follow.
 
   - title: "Founding Contributor"
     organization: "Cognitive Architecture"
@@ -72,7 +66,7 @@ experience:
     start: "2021"
     end: "2022"
     description: |
-      I supported U.S. multi-specialty medical groups averaging 300+ clinicians per account, sitting as the primary translation layer between engineering and client operations. The volume was high — 100+ tickets closed weekly, a recurring spot on the internal high-performer leaderboard — but the harder discipline was a refusal to close tickets that had only been understood superficially.
+      I supported large U.S. medical groups, sitting as the primary translation layer between engineering and client operations. The volume was high, 100+ tickets closed weekly, but the harder discipline was a refusal to close tickets that had only been understood superficially.
 
       Executive-level client stakeholders got the same treatment as engineers: technical explanations that respected their time without collapsing into oversimplification. I also built working SQL and database fluency along the way, in service of the same goal — diagnose at the level of the system, not the symptom.
 
@@ -93,7 +87,6 @@ skills:
       - "Taxonomy Design"
       - "Metadata Standards"
       - "Business Glossaries"
-      - "Critical Data Elements"
       - "Data Stewardship"
       - "Data and AI Literacy"
       - "Change Management"
@@ -102,11 +95,8 @@ skills:
 
   - category: "Tools"
     items:
-      - "Microsoft Purview"
+      - "Microsoft 365"
       - "Microsoft Fabric"
-      - "Microsoft Copilot"
-      - "SharePoint"
-      - "Low-code Platforms"
       - "NVivo"
       - "SQL"
 
