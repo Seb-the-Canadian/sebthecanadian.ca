@@ -21,8 +21,8 @@ pageStyles:
       <span class="identity__sep">·</span>
       <span class="p-locality">Toronto</span><span class="identity__sep">/</span><span class="p-region">ON</span>
     </p>
-    <a class="u-url u-uid sr-only" href="{{ site.url }}" tabindex="-1">{{ site.url }}</a>
-    <span class="p-country-name sr-only">Canada</span>
+    <a class="u-url u-uid sr-only" href="{{ site.url }}" tabindex="-1" aria-hidden="true">{{ site.url }}</a>
+    <span class="p-country-name sr-only" aria-hidden="true">Canada</span>
   </header>
 
   <p class="home-lede p-note">I work on knowledge architecture and data governance inside organizations &mdash; and run <a href="https://civcitdev.ca">CivCitDev</a>, a civic-technology program building tools like Ontario Tenant Tools. I treat governance less as rulemaking and more as a design problem: if the governed path is easier than the ungoverned one, people take it without being told to.</p>
@@ -51,7 +51,8 @@ pageStyles:
       </div>
       {%- endfor %}
       {%- for project in projects %}
-        {%- if project.status == "active" and project.name != "Cognitive Architecture" and "cognitivearchitecture.ca" not in project.url %}
+        {#- Featured projects only: civcitdev.ca currently forwards to Ontario Tenant Tools, so one row is enough. -#}
+        {%- if project.status == "active" and project.featured and project.name != "Cognitive Architecture" and "cognitivearchitecture.ca" not in project.url %}
       <div class="index-row">
         <span class="index-row__label">project/</span>
         <span class="index-row__desc">

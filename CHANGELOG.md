@@ -4,6 +4,28 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-11 — Small fixes from the December review
+
+### Changed
+- **Screen readers no longer read the home page's hidden h-card aloud.**
+  The site address and "Canada" under the name are kept for microformat
+  parsers but marked `aria-hidden`, so a screen reader goes from the
+  location line straight to the opening paragraph.
+- **The home page's Work list shows one CivCitDev row.** civcitdev.ca
+  currently forwards to Ontario Tenant Tools, so both rows led to the same
+  page. The list now shows featured projects only; Ontario Tenant Tools
+  stays on Projects and in the opening paragraph.
+- **The sitemap gives dates for single-file pages.** Posts give their
+  updated date, else their published date; Markdown pages and the case
+  studies give the date git last changed them. Index pages built from
+  collections or data (home, Writing, Projects, Résumé) still give none.
+- **New notes get whole-word addresses.** The Publish Note action cut
+  addresses at 60 characters mid-word (".../a-private-trainin/"); it now
+  cuts at the last whole word. Published addresses are unchanged. Paste
+  `tools/drafts/publish-note.js` into Drafts to pick this up.
+- The webmention workflow no longer announces `/now/`, which only forwards
+  to the home page.
+
 ## 2026-11-20 — How a page has grown
 
 ### Added
