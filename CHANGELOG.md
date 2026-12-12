@@ -4,6 +4,21 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-11 — The domain moves to Cloudflare
+
+### Changed
+- **sebthecanadian.ca and www are now served by Cloudflare.** Both are
+  Workers Custom Domains, listed under `routes` in `wrangler.jsonc`, so
+  each deploy keeps them attached. `www` is forwarded to the main address
+  by a redirect rule in the Cloudflare zone, as GitHub Pages did. GitHub
+  Pages still builds as the fallback.
+- **Zone settings for the move:** Always Use HTTPS on; Email Address
+  Obfuscation off, so `mailto:` links stay as written; Bot Fight Mode off,
+  so feed readers, webmention tools and the daily domain check get through.
+- **Docs:** the README's DNS section now describes the live setup and
+  the steps to move back; the colophon, CLAUDE.md and the copy guide say
+  where the site is served from.
+
 ## 2026-12-11 — Cloudflare hosting, side by side with GitHub Pages
 
 ### Added

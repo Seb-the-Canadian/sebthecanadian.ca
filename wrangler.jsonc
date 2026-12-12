@@ -4,9 +4,9 @@
 // Cloudflare what to serve and how. No Worker code runs: every request is
 // answered from the uploaded files.
 //
-// - Production: build-deploy.yml runs `wrangler deploy` after each build,
-//   to https://sebthecanadian-ca.sebastian-lathangue.workers.dev until the
-//   domain is moved over.
+// - Production: build-deploy.yml runs `wrangler deploy` after each build.
+//   Since 2026-12-11 the site's own addresses (sebthecanadian.ca and
+//   www.sebthecanadian.ca) are served from here; see "routes" below.
 // - Previews: pr-check.yml runs `wrangler preview --name pr-<number>` on each
 //   pull request and posts the link on the pull request.
 //
@@ -22,6 +22,16 @@
     // GitHub Pages does, so no existing link changes.
     "html_handling": "auto-trailing-slash"
   },
+  // The site's addresses, as Cloudflare Custom Domains (Cloudflare makes the
+  // DNS records and the certificates). Listing them here keeps the live
+  // setup and this file in step: `wrangler deploy` attaches exactly these.
+  // www is forwarded to the main address by a redirect rule in the
+  // Cloudflare zone, not by this file. How to move back to GitHub Pages is
+  // in the README under "DNS (Cloudflare)".
+  "routes": [
+    { "pattern": "sebthecanadian.ca", "custom_domain": true },
+    { "pattern": "www.sebthecanadian.ca", "custom_domain": true }
+  ],
   "workers_dev": true,
   // Previews share nothing with production: this site has no data stores,
   // so the block stays empty.
