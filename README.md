@@ -1,6 +1,6 @@
 # sebthecanadian.ca
 
-Personal site for Seb Lathangue — civic technology, knowledge architecture, and the digital garden at [cognitivearchitecture.ca](https://cognitivearchitecture.ca/).
+Personal site for Seb Lathangue — civic technology, knowledge architecture, data sovereignty, self-hosting, and the digital garden at [cognitivearchitecture.ca](https://cognitivearchitecture.ca/).
 
 ## Live URLs
 

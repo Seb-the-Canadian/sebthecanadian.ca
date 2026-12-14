@@ -19,6 +19,11 @@ Format:
   `idea`, which shows as a plain badge.
 - **Now:** "keeping CivCitDev moving" becomes "tending Ontario Tenant
   Tools".
+- **Two new identity tags: data sovereignty and self-hosting.** They sit
+  after civic tech, which stays, in the home tags, the site description,
+  `llms.txt` and the README. The sharing image still reads data
+  governance, information architecture, civic tech: still true, so it was
+  not redrawn.
 
 ## 2026-12-14 — The case-study converter keeps figure scripts out of the page
 
