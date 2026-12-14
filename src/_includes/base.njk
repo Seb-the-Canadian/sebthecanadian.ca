@@ -15,7 +15,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   {# One way I've kept third-party code out: a Content-Security-Policy in a meta tag
-      (GitHub Pages cannot send headers). It allows scripts from this site only, plus
+      (written for GitHub Pages, which cannot send headers; still the main policy). It allows scripts from this site only, plus
       three inline scripts by their SHA-256 hash, listed in script-src in this order:
         1. sha256-EZqC…  the theme script below (this file);
         2. sha256-8S0l…  the audience script (src/_includes/case-study.njk);

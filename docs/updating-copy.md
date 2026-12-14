@@ -213,9 +213,8 @@ see the old text, the browser is showing its own saved copy: reload with
 Shift held, or open the page in a private window. The footer's "last
 built" time tells you whether you are looking at the new build.
 
-The domain's DNS is on Cloudflare but the pages are served straight from
-GitHub Pages, so there is nothing to clear or purge on the Cloudflare
-side.
+The pages are served by Cloudflare, and every build replaces the old
+files there, so there is nothing to clear or purge by hand.
 
 If nothing has changed after five minutes:
 

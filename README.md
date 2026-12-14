@@ -18,8 +18,8 @@ Personal site for Seb Lathangue — civic technology, knowledge architecture, an
 | Content | Markdown + YAML front matter |
 | Fonts | Atkinson Hyperlegible (body & UI text), Fraunces (variable serif, display titles), IBM Plex Mono (code + data/terminal devices) — all self-hosted WOFF2 |
 | JS | Progressive enhancement only — zero JS in critical path |
-| Deployment | GitHub Actions → GitHub Pages |
-| DNS | Cloudflare (DNS-only records) |
+| Deployment | GitHub Actions → Cloudflare Workers static assets (`wrangler.jsonc`), serving the domain since 2026-12-11; GitHub Pages still builds as the fallback |
+| DNS | Cloudflare (Workers Custom Domains, proxied) |
 
 ## Case studies
 
@@ -81,11 +81,13 @@ sebthecanadian.ca/
 │   └── csp-check.js           # Checks the policy's script hashes against the built pages
 ├── tools/drafts/              # Drafts action scripts (canonical copies; paste into Drafts)
 ├── eleventy.config.js         # Eleventy config (ESM)
+├── wrangler.jsonc             # What Cloudflare serves (_site/) and how; headers in src/_headers
 ├── package.json
 ├── .github/
 │   ├── dependabot.yml         # Monthly update PRs for npm packages and Actions
 │   └── workflows/
-│       ├── build-deploy.yml   # Eleventy build → GitHub Pages
+│       ├── build-deploy.yml   # Eleventy build → Cloudflare (live) and GitHub Pages (fallback)
+│       ├── pr-check.yml       # Tests + build on every PR, plus a Cloudflare preview link
 │       └── webmention.yml     # Telegraph webmention sender, after each push or manual deploy
 ├── DESIGN_BRIEF.md            # Approved design spec
 ├── BACKLOG.md                 # Feature roadmap
@@ -152,33 +154,53 @@ The site is designed to run itself. What that means in practice:
 - **Domain canary.** `domain-check.yml` curls the apex, www, and the feed
   daily (10:43 UTC) and fails the run — which emails the repo owner — if
   any stop answering. It also fails if `http://` stops redirecting to
-  `https://` (check **Settings → Pages → Enforce HTTPS**) or if
-  `security.txt` stops serving (check `include-hidden-files` in
-  `build-deploy.yml`). A site that stops answering is almost always DNS,
-  not the repo (deploys that fail keep the last good site up; only DNS or
-  Pages config can take the URL down entirely).
-- **DNS (Cloudflare) — the records that must exist.** The July 2026
-  outage was exactly this: the apex records vanished from the zone while
-  everything repo-side stayed green. To serve GitHub Pages on the custom
-  domain, the Cloudflare zone needs, all **DNS-only (grey cloud)** per
-  this site's documented posture:
+  `https://` (check Cloudflare's **Always Use HTTPS**, below) or if
+  `security.txt` stops serving (check that `src/.well-known` is still
+  copied into the build; the GitHub Pages copy also needs
+  `include-hidden-files` in `build-deploy.yml`). A red run here almost
+  always means DNS or a Cloudflare setting, not the repo (deploys that
+  fail keep the last good site up). Cloudflare's **Bot Fight Mode** must stay off for this zone:
+  it challenges anything that isn't a browser, which fails this check and
+  blocks feed readers and webmention tools (turned off 2026-12-11).
+- **DNS (Cloudflare) — how the domain is wired.** Since 2026-12-11 the
+  domain is served by the Cloudflare Worker `sebthecanadian-ca`:
+  - `sebthecanadian.ca` and `www.sebthecanadian.ca` are Workers **Custom
+    Domains**, listed under `routes` in `wrangler.jsonc`. Cloudflare keeps
+    their DNS records (proxied) and certificates itself; don't edit those
+    records by hand.
+  - A **redirect rule** (Rules → Redirect Rules) sends `www` to
+    `https://sebthecanadian.ca` with the same path and query, status 301.
+  - Zone settings the site relies on: **Always Use HTTPS** on, **Email
+    Address Obfuscation** off (it rewrites `mailto:` links), **Bot Fight
+    Mode** off (see the domain canary above).
 
-  | Type | Name | Value |
-  |------|------|-------|
-  | A | `sebthecanadian.ca` | `185.199.108.153` |
-  | A | `sebthecanadian.ca` | `185.199.109.153` |
-  | A | `sebthecanadian.ca` | `185.199.110.153` |
-  | A | `sebthecanadian.ca` | `185.199.111.153` |
-  | AAAA | `sebthecanadian.ca` | `2606:50c0:8000::153` |
-  | AAAA | `sebthecanadian.ca` | `2606:50c0:8001::153` |
-  | AAAA | `sebthecanadian.ca` | `2606:50c0:8002::153` |
-  | AAAA | `sebthecanadian.ca` | `2606:50c0:8003::153` |
-  | CNAME | `www` | `seb-the-canadian.github.io` |
+  The July 2026 outage was DNS records vanishing while everything
+  repo-side stayed green, so if the canary goes red, check the zone first.
 
-  After restoring records: GitHub repo **Settings → Pages** — confirm
-  the custom domain still reads `sebthecanadian.ca` (re-save it if it
-  shows an error) and re-enable **Enforce HTTPS** once the certificate
-  re-provisions (can take up to an hour after DNS returns).
+- **Moving back to GitHub Pages (rollback).** GitHub Pages still builds
+  from `main` until it is retired, so the move back is DNS only:
+  1. Workers → `sebthecanadian-ca` → Settings → Domains & Routes: remove
+     both custom domains. Also remove `routes` from `wrangler.jsonc`, or
+     the next deploy attaches them again.
+  2. Rules → Redirect Rules: delete the `www` redirect.
+  3. DNS: add these records back, all **DNS-only (grey cloud)**:
+
+     | Type | Name | Value |
+     |------|------|-------|
+     | A | `sebthecanadian.ca` | `185.199.108.153` |
+     | A | `sebthecanadian.ca` | `185.199.109.153` |
+     | A | `sebthecanadian.ca` | `185.199.110.153` |
+     | A | `sebthecanadian.ca` | `185.199.111.153` |
+     | AAAA | `sebthecanadian.ca` | `2606:50c0:8000::153` |
+     | AAAA | `sebthecanadian.ca` | `2606:50c0:8001::153` |
+     | AAAA | `sebthecanadian.ca` | `2606:50c0:8002::153` |
+     | AAAA | `sebthecanadian.ca` | `2606:50c0:8003::153` |
+     | CNAME | `www` | `seb-the-canadian.github.io` |
+
+  4. GitHub repo **Settings → Pages**: confirm the custom domain still
+     reads `sebthecanadian.ca` (re-save it if it shows an error) and
+     re-enable **Enforce HTTPS** once the certificate re-provisions (can
+     take up to an hour after DNS returns).
 
 ## Build Status
 
@@ -203,12 +225,21 @@ This repo is readable enough to fork as a starting point for your own personal s
 
 Everything else (layout, microformats, the garden RSS importer, the POSSE pattern) can stay as-is. The `CNAME` file and `.github/workflows/webmention.yml` reference `sebthecanadian.ca` explicitly — change those before deploying, or delete them if you don't need webmentions or a custom domain. Self-host or adapt: the codebase is yours.
 
-Runtime floor: **Node 22+**, `npm install`, then `npm run build`. No other services required to build. Deployment is GitHub Pages via the included workflow; swap in whichever static host you prefer.
+Runtime floor: **Node 22+**, `npm install`, then `npm run build`. No other services required to build. Deployment is Cloudflare Workers (and GitHub Pages) via the included workflow; swap in whichever static host you prefer.
 
 ## Ops Notes
 
-- **Hosting:** GitHub Pages (free)
-- **DNS:** Cloudflare (records kept DNS-only)
-- **HTTPS:** Enforced via GitHub Pages
+- **Hosting:** Cloudflare Workers static assets (free plan), deployed by
+  `build-deploy.yml` with the repo secrets `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`; it also answers at
+  `sebthecanadian-ca.sebastian-lathangue.workers.dev`. GitHub Pages still
+  builds from the same run as the fallback; the move back is under
+  "Moving back to GitHub Pages" above.
+- **Pull request previews:** with the same secrets, `pr-check.yml` uploads
+  each pull request's build as a Cloudflare preview named `pr-<number>`,
+  posts the link on the pull request, and deletes it when the pull request
+  closes. Preview links are public, and kept out of search results.
+- **DNS:** Cloudflare (Workers Custom Domains; www redirected by a rule)
+- **HTTPS:** Cloudflare certificates, Always Use HTTPS, and HSTS from `src/_headers`
 - **Garden:** https://cognitivearchitecture.ca/
 - **Contact:** hello@cognitivearchitecture.ca

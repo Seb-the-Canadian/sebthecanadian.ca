@@ -22,9 +22,9 @@ Here is one way I've built a small personal site, written down so it's easy to c
 
 ## Hosting and deployment
 
-- Hosted on **GitHub Pages** via a GitHub Actions build pipeline.
-- Custom domain managed via **Cloudflare DNS** (DNS-only records).
-- HTTPS enforced at the GitHub Pages layer.
+- Built by a GitHub Actions pipeline and served from **Cloudflare**, as static files with no server code.
+- Domain and DNS on **Cloudflare**.
+- HTTPS everywhere, with security headers sent on every page.
 
 ## Design approach
 

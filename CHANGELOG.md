@@ -4,18 +4,41 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
-## 2026-12-01 — security.txt back, and the daily check watches more
-
-### Fixed
-- **`/.well-known/security.txt` is published again.** It had returned 404
-  since the 2026-11-11 upgrade of `upload-pages-artifact`, which stopped
-  including dot-folders by default.
-- **HTTPS is enforced again** (a GitHub Pages setting, turned back on the
-  same day; it was off).
+## 2026-12-11 — The domain moves to Cloudflare
 
 ### Changed
-- The daily Domain Check now also fails if `http://` stops redirecting to
-  `https://` or if `security.txt` stops serving.
+- **sebthecanadian.ca and www are now served by Cloudflare.** Both are
+  Workers Custom Domains, listed under `routes` in `wrangler.jsonc`, so
+  each deploy keeps them attached. `www` is forwarded to the main address
+  by a redirect rule in the Cloudflare zone, as GitHub Pages did. GitHub
+  Pages still builds as the fallback.
+- **Zone settings for the move:** Always Use HTTPS on; Email Address
+  Obfuscation off, so `mailto:` links stay as written; Bot Fight Mode off,
+  so feed readers, webmention tools and the daily domain check get through.
+- **Docs:** the README's DNS section now describes the live setup and
+  the steps to move back; the colophon, CLAUDE.md and the copy guide say
+  where the site is served from.
+
+## 2026-12-11 — Cloudflare hosting, side by side with GitHub Pages
+
+### Added
+- **A Cloudflare Workers copy of the site.** `wrangler.jsonc` serves the
+  built `_site/` as static files, with the site's own 404 page for missing
+  addresses and the same trailing-slash behaviour as GitHub Pages.
+  `build-deploy.yml` deploys it after each build, once the secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist. It runs beside
+  GitHub Pages: a Cloudflare failure never stops the Pages deploy, and the
+  domain keeps pointing at GitHub Pages until it is moved.
+- **Response headers** in `src/_headers` for the Cloudflare copy: HSTS for
+  a year (no preload), a policy header that refuses framing (the one thing
+  the meta-tag policy can't do), nosniff, a referrer policy, a permissions
+  policy, a day's caching for stylesheets, scripts and images, a month for
+  fonts, and noindex on the workers.dev addresses.
+- **A preview link on every pull request.** `pr-check.yml` uploads the
+  branch's build as a Cloudflare preview, posts the link on the pull
+  request, updates it on each push, and deletes the preview on close.
+  Forks and Dependabot pull requests get the checks without a preview.
+
 ## 2026-12-11 — Small fixes from the December review
 
 ### Changed
@@ -37,6 +60,20 @@ Format:
   `tools/drafts/publish-note.js` into Drafts to pick this up.
 - The webmention workflow no longer announces `/now/`, which only forwards
   to the home page.
+
+## 2026-12-01 — security.txt back, and the daily check watches more
+
+### Fixed
+- **`/.well-known/security.txt` is published again.** It had returned 404
+  since the 2026-11-11 upgrade of `upload-pages-artifact`, which stopped
+  including dot-folders by default.
+- **HTTPS is enforced again** (a GitHub Pages setting, turned back on the
+  same day; it was off).
+
+### Changed
+- The daily Domain Check now also fails if `http://` stops redirecting to
+  `https://` or if `security.txt` stops serving. Since the 2026-12-11 move
+  the redirect comes from Cloudflare's Always Use HTTPS setting.
 
 ## 2026-11-20 — How a page has grown
 

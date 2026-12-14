@@ -1,0 +1,33 @@
+# Response headers for the copy of the site that Cloudflare serves.
+# GitHub Pages ignores this file (it can't send custom headers), so the
+# Content-Security-Policy meta tag in src/_includes/base.njk stays the main
+# policy. Browsers apply both policies; the one here adds only what a meta
+# tag can't do: refusing to be shown inside another site's frame.
+# Format: https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Stylesheets, scripts and images keep their names when they change, so a
+# day is the longest a returning reader could see an old copy.
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/assets/js/*
+  Cache-Control: public, max-age=86400
+/assets/img/*
+  Cache-Control: public, max-age=86400
+
+# Fonts almost never change. If one does, give the new file a new name,
+# or returning readers may keep the old one for up to a month.
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Keep the workers.dev copies (production and every preview) out of search
+# results, so only sebthecanadian.ca is indexed.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
