@@ -153,9 +153,13 @@ The site is designed to run itself. What that means in practice:
   **2027-07-01** — bump it annually.
 - **Domain canary.** `domain-check.yml` curls the apex, www, and the feed
   daily (10:43 UTC) and fails the run — which emails the repo owner — if
-  any stop answering. A red run here almost always means DNS or a
-  Cloudflare setting, not the repo (deploys that fail keep the last good
-  site up). Cloudflare's **Bot Fight Mode** must stay off for this zone:
+  any stop answering. It also fails if `http://` stops redirecting to
+  `https://` (check Cloudflare's **Always Use HTTPS**, below) or if
+  `security.txt` stops serving (check that `src/.well-known` is still
+  copied into the build; the GitHub Pages copy also needs
+  `include-hidden-files` in `build-deploy.yml`). A red run here almost
+  always means DNS or a Cloudflare setting, not the repo (deploys that
+  fail keep the last good site up). Cloudflare's **Bot Fight Mode** must stay off for this zone:
   it challenges anything that isn't a browser, which fails this check and
   blocks feed readers and webmention tools (turned off 2026-12-11).
 - **DNS (Cloudflare) — how the domain is wired.** Since 2026-12-11 the

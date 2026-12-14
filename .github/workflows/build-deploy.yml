@@ -52,6 +52,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # v4 and later leave out dot-folders by default, which dropped
+          # /.well-known/security.txt from the GitHub Pages copy.
+          include-hidden-files: true
 
       # Cloudflare copy of the same build (wrangler.jsonc). It runs beside
       # GitHub Pages while the move is checked: if Cloudflare fails, the

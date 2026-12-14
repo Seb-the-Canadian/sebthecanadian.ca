@@ -61,6 +61,20 @@ Format:
 - The webmention workflow no longer announces `/now/`, which only forwards
   to the home page.
 
+## 2026-12-01 — security.txt back, and the daily check watches more
+
+### Fixed
+- **`/.well-known/security.txt` is published again.** It had returned 404
+  since the 2026-11-11 upgrade of `upload-pages-artifact`, which stopped
+  including dot-folders by default.
+- **HTTPS is enforced again** (a GitHub Pages setting, turned back on the
+  same day; it was off).
+
+### Changed
+- The daily Domain Check now also fails if `http://` stops redirecting to
+  `https://` or if `security.txt` stops serving. Since the 2026-12-11 move
+  the redirect comes from Cloudflare's Always Use HTTPS setting.
+
 ## 2026-11-20 — How a page has grown
 
 ### Added
