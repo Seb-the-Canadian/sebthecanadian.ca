@@ -103,11 +103,13 @@ Case studies are Portfolio Pudding stories living inside the site, at
    listing `/assets/css/case-study.css`, `/assets/css/case-studies/<slug>.css`
    and `/assets/css/case-study-marks.css` (in that order; the marks load last).
    Then the body between `{% raw %}` and `{% endraw %}`.
-3. Move the story's figure script out of the page into
-   `src/assets/js/case-studies/<slug>.js`, and load it with `defer`, before
-   `/assets/js/case-study.js` (which gets `defer` too). Keep the one-line
+3. Check the figure script. The converter has already moved it out of the
+   page into `src/assets/js/case-studies/<slug>.js`, loaded with `defer` before
+   `/assets/js/case-study.js` (which gets `defer` too), and kept the one-line
    script in the page that adds the `story-js` class: it has to run first, so
-   the page knows JavaScript is on.
+   the page knows JavaScript is on. If that file already existed, the
+   converter left it alone and wrote `<slug>-figures.js` beside the body
+   instead: compare the two and carry over what changed in the story.
 4. Answer the self-test, stamp, build. The Projects page lists every page
    tagged `case-study`.
 

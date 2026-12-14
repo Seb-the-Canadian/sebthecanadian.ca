@@ -9,9 +9,17 @@ Writes into the site repo:
   src/assets/css/case-study-marks.css     pen + pixel and fixes, loaded last
   src/assets/js/case-study.js             shared substrate script
   src/assets/css/case-studies/<slug>.css  the story's own styles, scoped to .story
+  src/assets/js/case-studies/<slug>.js    the story's own figure script (only if the file
+                                          doesn't exist yet; see below)
 and writes <slug>-body.html to body-out-dir (default: the current directory),
 to paste into src/projects/<slug>/index.njk between {% raw %} and {% endraw %},
 under front matter that carries the clearance record (docs/portfolio-clearance.md).
+The body opens with the one-line story-js script and ends with two deferred tags:
+the figure script first, then case-study.js (defer keeps their order, and the
+figures must exist before case-study.js copies them for phones).
+A figure script already in the site may carry edits the story doesn't have, so it
+is never overwritten: the new one goes to body-out-dir as <slug>-figures.js to
+compare by hand.
 Refuses stories whose markup doesn't balance. Python 3 standard library only.
 """
 import re, sys, os, pathlib
@@ -289,9 +297,34 @@ _b = _Balance(); _b.feed(re.sub(r'<script[\s\S]*?</script>', '', body))
 if _b.problems or _b.stack:
     sys.exit("unbalanced story markup:\n  " + "\n  ".join(_b.problems + [f"unclosed <{t}> from line {n}" for t, n in _b.stack]))
 body = body.replace('<p class="eyebrow">', '<p class="eyebrow"><span class="masthead__stamp" aria-hidden="true">S&middot;L</span> ', 1)
-scripts = story[story.index('<script src="substrate.js"></script>'):]
-scripts = scripts.replace('<script src="substrate.js"></script>', '<script src="/assets/js/case-study.js"></script>')
-body = body + "\n\n" + scripts.strip()
+
+# Figure script: the story's inline scripts after substrate.js move to their own file,
+# loaded with defer just before case-study.js (also deferred). The page keeps only the
+# one-line story-js class add, so styles that wait for the script apply from the start.
+tail = story[story.index('<script src="substrate.js"></script>') + len('<script src="substrate.js"></script>'):]
+extra_src = re.findall(r'<script\b[^>]*\bsrc=', tail)
+if extra_src:
+    sys.exit("the story loads other script files after substrate.js; move them by hand")
+figure_js = "\n\n".join(m.strip() for m in re.findall(r'<script\b[^>]*>([\s\S]*?)</script>', tail) if m.strip())
+figure_rel = f"src/assets/js/case-studies/{slug}.js"
+figure_out = None
+if figure_js:
+    figure_out = (
+        f"/* {slug}.js — this case study's own figure script, moved out of the page by\n"
+        "   scripts/story-to-case-study.py. Loaded with `defer` just BEFORE\n"
+        "   /assets/js/case-study.js (defer keeps their order): the figures must exist before\n"
+        "   case-study.js copies them for phones. Because it runs first, the three lines\n"
+        "   below set up Pudding.onStep; case-study.js keeps the hooks registered here.\n"
+        "   Pudding.changed and Pudding.reduce come from case-study.js, so read them when\n"
+        "   a hook runs, not when this file loads. */\n"
+        "window.Pudding = window.Pudding || {};\n"
+        "Pudding.hooks = Pudding.hooks || {};\n"
+        "Pudding.onStep = Pudding.onStep || function(id, fn){ (Pudding.hooks[id] = Pudding.hooks[id] || []).push(fn); };\n\n"
+        + figure_js)
+tags = ([f'<script src="/assets/js/case-studies/{slug}.js" defer></script>'] if figure_js else []) \
+       + ['<script src="/assets/js/case-study.js" defer></script>']
+body = ('<script>document.documentElement.classList.add("story-js")</script>\n'
+        + body + "\n\n" + "\n".join(tags))
 
 out = {
     "src/assets/css/case-study.css": shared,
@@ -305,6 +338,16 @@ out = {
 out_dir = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else pathlib.Path.cwd()
 (out_dir / f"{slug}-body.html").write_text(body + "\n")
 print(f"wrote {slug}-body.html (scratch, {len(body):,} bytes)")
+if figure_out:
+    if (site / figure_rel).exists():
+        (out_dir / f"{slug}-figures.js").write_text(figure_out + "\n")
+        print(f"kept {figure_rel} (it may carry edits the story doesn't); "
+              f"wrote {slug}-figures.js (scratch) to compare")
+    else:
+        out[figure_rel] = figure_out
+    if re.search(r'\b(?:Pudding|P)\.(?:changed|reduce)\b', figure_js):
+        print("note: the figure script uses Pudding.changed or Pudding.reduce; "
+              "check it reads them when a hook runs, not at load")
 for rel, text in out.items():
     p = site / rel
     p.parent.mkdir(parents=True, exist_ok=True)
