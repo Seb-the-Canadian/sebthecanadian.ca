@@ -16,7 +16,11 @@ Sprint issues are tracked in Linear: [sebthecanadian.ca project](https://linear.
       re-declares the four `--mark-*` gradients in a print block, so the
       light ink is used whatever the theme). The two stories' mark
       stylesheet (`src/assets/css/case-study-marks.css`) is written by the
-      converter and has no print block. Fix: add the same print block to
+      converter and has no print block. `print.css` clears every background
+      with `!important`, so re-declaring the gradients isn't enough on its
+      own: like `figures.css`, the block also has to re-assert each mark's
+      background with `!important`, and Seb checks the result in a print
+      preview from dark mode. Fix: add that print block to
       the generator, regenerate both stories' stylesheets with the
       marks-only mode, then Seb re-answers the clearance self-test and
       re-stamps both stories (the gate counts the stylesheet as part of the
@@ -48,17 +52,6 @@ Sprint issues are tracked in Linear: [sebthecanadian.ca project](https://linear.
       `case-study.js` (never hand-edit it). Check: at 390px, Tab through the
       front-door crosswalk chapter → 16 crossmap stops, not 32, and each
       copy still shows its own step's state.
-- [ ] **The converter still writes figure scripts inline.**
-      `scripts/story-to-case-study.py` (around lines 292–294) appends a
-      story's scripts to the page, after a `case-study.js` tag that blocks
-      rendering. The two pages no longer work that way: each figure script
-      lives in `src/assets/js/case-studies/<slug>.js`, and both tags load
-      with `defer`. So re-converting either story would bring the old
-      pattern and order back. The fix: have the converter write the figure
-      script to `src/assets/js/case-studies/<slug>.js` and emit the two
-      deferred tags (figure script first, then `case-study.js`), keeping the
-      one-line `story-js` class script in the page. Check: re-converting a
-      story produces the same script tags the page carries now.
 
 ---
 

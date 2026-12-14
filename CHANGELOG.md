@@ -4,6 +4,18 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-14 — The case-study converter keeps figure scripts out of the page
+
+### Changed
+- **`scripts/story-to-case-study.py` writes a story's figure script to its
+  own file.** It goes to `src/assets/js/case-studies/<slug>.js`, and the
+  page body ends with the two deferred tags the case studies carry now:
+  the figure script, then `case-study.js`. The body opens with the
+  one-line `story-js` script. A figure file already in the site is never
+  overwritten, because both carry edits the stories don't have; the new
+  one is written beside the body as `<slug>-figures.js` to compare by
+  hand. No page changes: neither story has been re-converted.
+
 ## 2026-12-11 — The domain moves to Cloudflare
 
 ### Changed
