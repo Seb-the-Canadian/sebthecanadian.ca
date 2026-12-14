@@ -14,7 +14,7 @@ pageStyles:
   <img class="u-photo" src="/assets/img/seb-pixel-portrait-340.webp" srcset="/assets/img/seb-pixel-portrait-340.webp 340w, /assets/img/seb-pixel-portrait-510.webp 510w" sizes="170px" decoding="async" width="340" height="340" alt="Pixel-art portrait of Seb Lathangue" />
 </figure>
 
-<p class="lede">I'm Seb Lathangue. I live near Toronto, but I'm most at home when I'm outside, without shoes on, and can see lots of green around me. I work on knowledge architecture and data governance at Meridian Credit Union, and I run <a href="/projects/">CivCitDev</a>, a civic-technology program building tools like Ontario Tenant Tools. I think a lot about how information moves through organizations — which pieces stick, which get lost, and who ends up accountable for the difference.</p>
+<p class="lede">I'm Seb Lathangue. I live near Toronto, but I'm most at home when I'm outside, without shoes on, and can see lots of green around me. I work on knowledge architecture and data governance at Meridian Credit Union. Outside work I experiment with keeping data and AI on terms people control: a homelab I run myself, scaffolds for governing AI agents that I'll publish openly once they're ready, and <a href="/projects/">Ontario Tenant Tools</a>, the first project of an idea I call CivCitDev. I think a lot about how information moves through organizations — which pieces stick, which get lost, and who ends up accountable for the difference.</p>
 
 This site is a stable front door. This page gathers the durable parts: who I am, how I approach the work, where to find the résumé, and how to reach me.
 
