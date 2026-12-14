@@ -4,6 +4,27 @@ Format:
 - Dates in ISO format (YYYY-MM-DD)
 - Focus on user-visible changes and structural milestones
 
+## 2026-12-14 — CivCitDev reads as an idea, not a program
+
+### Changed
+- **The home and About openings describe the own-time work as
+  experiments.** Both now say that on my own time I experiment with
+  keeping data and AI on terms people control: a self-hosted homelab,
+  scaffolds for governing AI agents (still in progress), and Ontario
+  Tenant Tools. Neither says I run a civic-technology program any more.
+- **Projects:** the page's description and opening line name Ontario
+  Tenant Tools as the live project and CivCitDev as the idea behind it.
+  In `_data/projects.json` Ontario Tenant Tools comes first and is the
+  featured project, so it is the home Work row; CivCitDev's status is
+  `idea`, which shows as a plain badge.
+- **Now:** "keeping CivCitDev moving" becomes "tending Ontario Tenant
+  Tools".
+- **A new identity tag: data sovereignty.** It sits after civic tech,
+  which stays, in the home tags, the site description, `llms.txt` and the
+  README. The sharing image still reads data
+  governance, information architecture, civic tech: still true, so it was
+  not redrawn.
+
 ## 2026-12-14 — The case-study converter keeps figure scripts out of the page
 
 ### Changed
